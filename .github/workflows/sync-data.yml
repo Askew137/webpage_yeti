@@ -2,7 +2,7 @@ name: Synchronizace dat z Google Tabulky
 
 on:
   schedule:
-    - cron: "17 * * * *"      # každou hodinu
+    - cron: "47 * * * *"      # každou hodinu
   workflow_dispatch:           # i ručně v záložce Actions
 
 permissions:
