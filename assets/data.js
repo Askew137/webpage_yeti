@@ -199,6 +199,8 @@
         }
         plist.appendChild(gigItem(g));
       });
+      var sum = wrap.querySelector('summary');
+      if (sum) sum.textContent = 'Odehrané koncerty (' + past.length + ')';
       wrap.hidden = false;
     }
   }
