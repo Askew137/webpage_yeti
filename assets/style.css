@@ -199,6 +199,19 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 .tl-bar.guest { background: repeating-linear-gradient(135deg, var(--c) 0 5px, rgba(255,255,255,.75) 5px 9px); border: 2px solid var(--c); }
 .tl-gap { position: absolute; top: 16px; height: 0; border-top: 2px dashed rgba(74,10,37,.4); }
 .tl-msg { padding: 1rem; margin: 0; color: var(--muted); }
+
+/* Úzké displeje: osa se nerolluje do stran, jméno je nad pruhem a pruh má celou šířku */
+@media (max-width: 760px) {
+  .tl-scroll { overflow-x: visible; }
+  .tl-chart { min-width: 0; padding: 0.5rem 0.9rem 1rem; }
+  .tl-axis, .tl-row { grid-template-columns: 1fr; align-items: stretch; }
+  .tl-axis > .tl-lab { display: none; }
+  .tl-lab { position: static; padding: 0; margin-top: 0.55rem; background: none; }
+  .tl-lab small { font-size: 0.74rem; }
+  .tl-lane { position: static; padding-left: 0; margin-top: 1.1rem; }
+  .tl-year { font-size: 0.68rem; padding-left: 2px; }
+  .tl-year:nth-child(even) { display: none; }       /* jen každý druhý rok, aby se čísla nepřekrývala */
+}
 .gigs a { color: var(--crimson); font-weight: 700; }
 .gigs .gig-title { font-weight: 700; }
 
