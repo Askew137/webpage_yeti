@@ -12,7 +12,7 @@ Webová stránka folkrockové kapely Yeti z Ústí nad Labem. Běží na adrese 
 - **Patička**: kontaktní e-mail a copyright.
 
 Vzhled vychází z barev loga (`svg/logo_main.svg`). Záhlaví tvoří logo a kopce přes celou šířku
-s navigací. Písma (Rye, Alegreya) jsou uložená přímo v repozitáři, stránka nenačítá nic z cizích serverů.
+s navigací. Písma (Rye v upravené podobě s českými háčky, Alegreya) jsou uložená přímo v repozitáři, stránka nenačítá nic z cizích serverů.
 
 ## Jak se data dostávají na web
 

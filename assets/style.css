@@ -12,7 +12,7 @@
   --green: #5fae3c;
   --ink: #3a1a26;
   --muted: #6b4a56;
-  --display: 'Rye', 'Rockwell', 'Georgia', serif;
+  --display: 'Yeti Display', 'Rockwell', 'Georgia', serif;
   --text: 'Alegreya', 'Georgia', serif;
   --h: clamp(140px, 21vw, 260px);       /* výška záhlaví (loga) v plné velikosti */
   --h-compact: 96px;                    /* výška zmenšeného záhlaví po rolování */
