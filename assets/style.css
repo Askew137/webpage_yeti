@@ -186,3 +186,14 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 .tl-msg { padding: 1rem; margin: 0; color: var(--muted); }
 .gigs a { color: var(--crimson); font-weight: 700; }
 .gigs .gig-title { font-weight: 700; }
+
+/* Odehrané koncerty: šedě a sbalené */
+.past { margin-top: 2.5rem; }
+.past summary { cursor: pointer; font-weight: 700; font-size: 1.35rem; color: #8a7a80; padding: 0.3rem 0; }
+.past summary:hover { color: var(--wine); }
+.past-list { margin-top: 0.8rem; }
+.past-list li { border-left-color: #c9bcc0; background: rgba(255,255,255,.55); color: #7d6e74; }
+.past-list time { color: #8a7a80; }
+.past-list a { color: #7d6e74; }
+.past-list li.past-year { display: block; background: none; border: 0; padding: 0.8rem 0 0.1rem; font-family: var(--display); font-size: 1.1rem; color: #a3949a; }
+.past-list li.past-year:first-child { padding-top: 0; }

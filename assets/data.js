@@ -149,41 +149,58 @@
   }
 
   /* ---------- Koncerty ---------- */
+  function gigItem(g) {
+    var li = document.createElement('li');
+    var t = el('time', null, g.d.getDate() + '. ' + (g.d.getMonth() + 1) + '. ' + g.d.getFullYear() + (g.r.cas ? ' · ' + g.r.cas : ''));
+    t.setAttribute('datetime', g.d.getFullYear() + '-' + ('0' + (g.d.getMonth() + 1)).slice(-2) + '-' + ('0' + g.d.getDate()).slice(-2));
+    li.appendChild(t);
+    var hasLink = /^https?:\/\//i.test(g.r.odkaz || '');
+    function place(text) {                       // místo je proklik, pokud je vyplněný odkaz
+      if (!hasLink) return document.createTextNode(text);
+      var a = el('a', null, text); a.href = g.r.odkaz; a.rel = 'noopener'; return a;
+    }
+    var title = el('span', 'gig-title');
+    if (g.r.nazev) {
+      title.textContent = g.r.nazev;
+      li.appendChild(title);
+      if (g.r.misto) { var pl = el('span', 'gig-note'); pl.appendChild(place(g.r.misto)); li.appendChild(pl); }
+    } else {
+      title.appendChild(place(g.r.misto));
+      li.appendChild(title);
+    }
+    if (g.r.poznamka) li.appendChild(el('span', 'gig-note', g.r.poznamka));
+    return li;
+  }
+
   function renderGigs(list, data) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var gigs = [];
+    var upcoming = [], past = [];
     data.forEach(function (r) {
       var m = (r.datum || '').match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/);
       if (!m || !(r.nazev || r.misto)) return;
       var d = new Date(+m[3], +m[2] - 1, +m[1]);
-      if (d < today) return;                       // minulé koncerty se nezobrazují
-      gigs.push({ d: d, r: r });
+      (d < today ? past : upcoming).push({ d: d, r: r });
     });
-    if (!gigs.length) return;                      // necháme výchozí text „termíny chystáme“
-    gigs.sort(function (a, b) { return a.d - b.d; });
-    list.textContent = '';
-    gigs.forEach(function (g) {
-      var li = document.createElement('li');
-      var t = el('time', null, g.d.getDate() + '. ' + (g.d.getMonth() + 1) + '. ' + g.d.getFullYear() + (g.r.cas ? ' · ' + g.r.cas : ''));
-      t.setAttribute('datetime', g.d.getFullYear() + '-' + ('0' + (g.d.getMonth() + 1)).slice(-2) + '-' + ('0' + g.d.getDate()).slice(-2));
-      li.appendChild(t);
-      var hasLink = /^https?:\/\//i.test(g.r.odkaz || '');
-      function place(text) {                       // místo je proklik, pokud je vyplněný odkaz
-        if (!hasLink) return document.createTextNode(text);
-        var a = el('a', null, text); a.href = g.r.odkaz; a.rel = 'noopener'; return a;
-      }
-      var title = el('span', 'gig-title');
-      if (g.r.nazev) {
-        title.textContent = g.r.nazev;
-        li.appendChild(title);
-        if (g.r.misto) { var pl = el('span', 'gig-note'); pl.appendChild(place(g.r.misto)); li.appendChild(pl); }
-      } else {
-        title.appendChild(place(g.r.misto));
-        li.appendChild(title);
-      }
-      if (g.r.poznamka) li.appendChild(el('span', 'gig-note', g.r.poznamka));
-      list.appendChild(li);
-    });
+
+    if (upcoming.length) {                         // jinak zůstane výchozí text „termíny chystáme“
+      upcoming.sort(function (a, b) { return a.d - b.d; });
+      list.textContent = '';
+      upcoming.forEach(function (g) { list.appendChild(gigItem(g)); });
+    }
+
+    var wrap = document.getElementById('past-wrap'), plist = document.getElementById('past-gigs');
+    if (wrap && plist && past.length) {
+      past.sort(function (a, b) { return b.d - a.d; });   // od nejnovějších
+      var year = null;
+      past.forEach(function (g) {
+        if (g.d.getFullYear() !== year) {
+          year = g.d.getFullYear();
+          plist.appendChild(el('li', 'past-year', String(year)));
+        }
+        plist.appendChild(gigItem(g));
+      });
+      wrap.hidden = false;
+    }
   }
 
   /* ---------- Start ---------- */

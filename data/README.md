@@ -34,5 +34,6 @@ Pauzy mezi dvěma obdobími stejné osoby ve stejné skupině se vykreslí čár
 | `misto` | místo konání |
 | `odkaz` | volitelné, musí začínat `https://`. Z místa se pak stane proklik. |
 
-Zobrazují se jen koncerty od dneška dál, seřazené podle data.
-Staré řádky není nutné mazat. Když nezbude žádný termín, web napíše „termíny právě chystáme“.
+Koncerty od dneška dál se ukazují v „Nadcházejících termínech“ (od nejbližšího). Starší se automaticky
+přesunou do sbalené šedé sekce „Odehrané koncerty“ (od nejnovějších, seskupené po letech, odkazy zůstávají).
+Staré řádky proto **nemaž**, jsou archivem. Když nezbude žádný nadcházející termín, web napíše „termíny právě chystáme“.
