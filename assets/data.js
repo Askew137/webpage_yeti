@@ -80,6 +80,33 @@
     return e;
   }
 
+  /* ---------- Typografie ---------- */
+  // České zvyklosti: za jednopísmennými (k s v z o u a i) a krátkými předložkami (do od na po za ve ze ke se)
+  // nesmí řádek skončit, a data jako „15. 3. 2016“ se nelámou. Řeší se pevnou mezerou (U+00A0).
+  var NBSP = '\u00A0';
+  var SHORT = /(^|[\s(„"])([KkSsVvZzOoUuAaIi]|[Dd]o|[Oo]d|[Nn]a|[Pp]o|[Zz]a|[Vv]e|[Zz]e|[Kk]e|[Ss]e)[ \t\r\n]+/g;
+  var DATE = /(\d{1,2})\.[ \t]+(\d{1,2})\.[ \t]+(\d{4})/g;
+  function typoText(t) {
+    var prev;
+    do { prev = t; t = t.replace(SHORT, '$1$2' + NBSP); } while (t !== prev);   // opakovat: „a v lednu“
+    return t.replace(DATE, '$1.' + NBSP + '$2.' + NBSP + '$3');
+  }
+  function typo(root) {
+    if (!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var t = n.parentNode && n.parentNode.nodeName;
+        return /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(t) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (x) {
+      var t = typoText(x.nodeValue);
+      if (t !== x.nodeValue) x.nodeValue = t;
+    });
+  }
+
   /* ---------- Časová osa ---------- */
   var LANE_COLORS = ['--magenta', '--yellow', '--teal', '--orange', '--purple', '--green', '--crimson'];
 
@@ -220,16 +247,18 @@
   }
 
   /* ---------- Start ---------- */
+  typo(document.body);   // statické texty stránky
+
   var hist = document.getElementById('history');
-  if (hist) load(hist.getAttribute('data-src')).then(function (d) { renderHistory(hist, d); })
+  if (hist) load(hist.getAttribute('data-src')).then(function (d) { renderHistory(hist, d); typo(hist); })
     .catch(function () { hist.textContent = 'Historii se nepodařilo načíst.'; });
 
   var tl = document.getElementById('tl-chart');
-  if (tl) load(tl.getAttribute('data-src')).then(function (d) { renderTimeline(tl, d); })
+  if (tl) load(tl.getAttribute('data-src')).then(function (d) { renderTimeline(tl, d); typo(tl); })
     .catch(function () { tl.textContent = 'Časovou osu se nepodařilo načíst.'; });
 
   var gigs = document.getElementById('gigs');
-  if (gigs) load(gigs.getAttribute('data-src')).then(function (d) { renderGigs(gigs, d); }).catch(function () {});
+  if (gigs) load(gigs.getAttribute('data-src')).then(function (d) { renderGigs(gigs, d); typo(document.body); }).catch(function () {});
 
   /* Záhlaví se po rolování zmenší (s malou hysterezí, aby neblikalo). */
   var header = document.querySelector('.site-header');
