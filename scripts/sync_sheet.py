@@ -118,9 +118,12 @@ def validate_historie(rows, head):
     for n, r in enumerate(rows[1:], start=2):
         if not any(c.strip() for c in r):
             continue
-        for k in ("datum", "popis"):
-            if not (r[idx[k]] if idx[k] < len(r) else "").strip():
-                errs.append(f"historie, řádek {n}: chybí '{k}'.")
+        g = lambda k: (r[idx[k]] if idx[k] < len(r) else "").strip()
+        if not g("datum"):
+            # řádek bez data se na webu ignoruje, nejde o chybu
+            print(f"::warning::historie, řádek {n}: chybí 'datum', řádek se na webu nezobrazí.")
+        elif not g("popis"):
+            errs.append(f"historie, řádek {n}: chybí 'popis'.")
     return errs
 
 

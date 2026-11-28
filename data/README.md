@@ -47,3 +47,5 @@ Staré řádky proto **nemaž**, jsou archivem. Když nezbude žádný nadcháze
 
 Události se na webu zobrazují v pořadí řádků shora dolů (nejstarší nahoře), barvy se střídají samy.
 Pořadí tedy řiď řazením řádků v tabulce.
+
+Řádek bez `datum` se na webu nezobrazí (skript ho přeskočí a jen upozorní). Řádek s datem a bez popisu je chyba.
