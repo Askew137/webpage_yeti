@@ -63,14 +63,8 @@
       <h2>Koncerty</h2>
 
       <h3>Nadcházející termíny</h3>
-      <ul class="gigs" id="gigs">
-        <!-- Vzor jednoho koncertu (odkomentuj a uprav):
-        <li>
-          <time datetime="2027-05-01">1. 5. 2027</time>
-          <span class="gig-title">Tivoli, Velké Březno</span>
-          <span class="gig-note">1. máje, začátek ve 14:00</span>
-        </li>
-        -->
+      <ul class="gigs" id="gigs" data-src="data/koncerty.csv">
+        <!-- Termíny se načítají z data/koncerty.csv -->
         <li class="gig-empty">Konkrétní termíny právě chystáme. Brzy je tady najdete.</li>
       </ul>
     </div>
@@ -114,7 +108,7 @@
       </ul>
 
       <h3>Dřív s námi hráli</h3>
-      <p class="muted">Iveta Vogelová (zpěv, 2016–2017), Ivana „Yfča“ Kutová (akordeon, 2016–2023), Eva Vogelová (basová kytara, klávesy, violoncello), František Papík (basová kytara, zpěv, 2016–2024), Vítězslav Štefl (elektrická kytara, stálý host 2016–2019), Bohunka Bázlerová (violoncello, 2022) a Jiří Beneš (kontrabas, 2024).</p>
+      <p class="muted">Iveta Vogelová (zpěv, 2016), Ivana „Yfča“ Kutová (akordeon, 2016–2023), Eva Vogelová (basová kytara 2016, klávesy a violoncello 2017–2019), František Papík (basová kytara, zpěv, 2016–2024), Vítězslav Štefl (elektrická kytara, stálý host 2016–2019), Bohunka Bázlerová (violoncello, 2022) a Jiří Beneš (kontrabas, 2024).</p>
     </div>
   </section>
 
@@ -136,7 +130,7 @@
         </li>
         <li style="--c: var(--purple)">
           <time>2019</time>
-          <p>Víťa Štefl se vrací ke své Staré škole, Evča Vogelová končí a do kapely se vrací Yfča s akordeonem. V září přichází Olda Jetmar s houslemi a s ním získáváme zvuk, který je pro nás typický. Začínáme hrát i autorské písničky Aťi.</p>
+          <p>Víťa Štefl se vrací ke své Staré škole, Evča Vogelová končí a do kapely se vrací Yfča s akordeonem. V listopadu přichází Olda Jetmar s houslemi a s ním získáváme zvuk, který je pro nás typický. Začínáme hrát i autorské písničky Aťi.</p>
         </li>
         <li style="--c: var(--teal)">
           <time>2020–2023</time>
@@ -155,134 +149,9 @@
       <h3 class="tl-title">Časová osa členů</h3>
       <p class="muted">Plný pruh znamená člena kapely, šrafovaný stálého hosta. U některých údajů známe jen rok, takže jejich začátky a konce jsou přibližné.</p>
       <div class="tl-scroll" role="group" aria-label="Časová osa členů kapely podle zpěvu a nástrojů" tabindex="0">
-        <div class="tl-chart">
-          <div class="tl-axis">
-            <span class="tl-lab"></span>
-            <div class="tl-track">
-              <span class="tl-year" style="left:0.00%">2016</span>
-              <span class="tl-year" style="left:9.09%">2017</span>
-              <span class="tl-year" style="left:18.18%">2018</span>
-              <span class="tl-year" style="left:27.27%">2019</span>
-              <span class="tl-year" style="left:36.36%">2020</span>
-              <span class="tl-year" style="left:45.45%">2021</span>
-              <span class="tl-year" style="left:54.55%">2022</span>
-              <span class="tl-year" style="left:63.64%">2023</span>
-              <span class="tl-year" style="left:72.73%">2024</span>
-              <span class="tl-year" style="left:81.82%">2025</span>
-              <span class="tl-year" style="left:90.91%">2026</span>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--magenta)"><span>Zpěv</span></div>
-          <div class="tl-row" style="--c: var(--magenta)">
-            <span class="tl-lab"><b>Iveta Vogelová</b><small>zpěv · 3/2016 – 2017</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:1.82%;width:9.09%" title="Iveta Vogelová: 3/2016 – 2017"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--magenta)">
-            <span class="tl-lab"><b>Tomáš „Aťa“ Pohořský</b><small>zpěv · od 3/2016</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:1.82%;width:97.27%" title="Tomáš „Aťa“ Pohořský: od 3/2016"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--magenta)">
-            <span class="tl-lab"><b>František Papík</b><small>zpěv · 10/2016 – 1/2024</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:6.82%;width:66.36%" title="František Papík: 10/2016 – 1/2024"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--magenta)">
-            <span class="tl-lab"><b>Zuzka Procházková</b><small>zpěv · od 2/2024</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:73.82%;width:25.27%" title="Zuzka Procházková: od 2/2024"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--yellow)"><span>Kytara</span></div>
-          <div class="tl-row" style="--c: var(--yellow)">
-            <span class="tl-lab"><b>Tomáš „Aťa“ Pohořský</b><small>elektroakustická kytara · od 3/2016</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:1.82%;width:97.27%" title="Tomáš „Aťa“ Pohořský: od 3/2016"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--yellow)">
-            <span class="tl-lab"><b>Vítězslav Štefl</b><small>elektrická kytara, stálý host · 3/2016 – 1/2019</small></span>
-            <div class="tl-track">
-              <i class="tl-bar guest" style="left:1.82%;width:25.91%" title="Vítězslav Štefl: 3/2016 – 1/2019"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--teal)"><span>Basová kytara</span></div>
-          <div class="tl-row" style="--c: var(--teal)">
-            <span class="tl-lab"><b>Eva Vogelová</b><small>basová kytara · 3/2016 – 10/2016</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:1.82%;width:5.00%" title="Eva Vogelová: 3/2016 – 10/2016"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--teal)">
-            <span class="tl-lab"><b>František Papík</b><small>basová kytara · 10/2016 – 1/2024</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:6.82%;width:66.36%" title="František Papík: 10/2016 – 1/2024"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--teal)">
-            <span class="tl-lab"><b>Jiří Beneš</b><small>kontrabas · 3/2024 – 9/2024</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:74.55%;width:4.55%" title="Jiří Beneš: 3/2024 – 9/2024"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--teal)">
-            <span class="tl-lab"><b>Vlasta Laube</b><small>basová kytara · od 11/2024</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:80.45%;width:18.64%" title="Vlasta Laube: od 11/2024"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--orange)"><span>Akordeon</span></div>
-          <div class="tl-row" style="--c: var(--orange)">
-            <span class="tl-lab"><b>Ivana „Yfča“ Kutová</b><small>akordeon · 3/2016 – 2017, 1/2019 – 9/2023</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:1.82%;width:8.18%" title="Ivana „Yfča“ Kutová: 3/2016 – 2017, 1/2019 – 9/2023"></i>
-              <i class="tl-bar" style="left:27.73%;width:42.27%" title="Ivana „Yfča“ Kutová: 3/2016 – 2017, 1/2019 – 9/2023"></i>
-              <i class="tl-gap" style="left:10.00%;width:17.73%"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--orange)">
-            <span class="tl-lab"><b>Míla Antošová</b><small>akordeon · od 10/2023</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:70.45%;width:28.64%" title="Míla Antošová: od 10/2023"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--purple)"><span>Housle</span></div>
-          <div class="tl-row" style="--c: var(--purple)">
-            <span class="tl-lab"><b>Olda Jetmar</b><small>housle, elektrické housle · od 9/2019</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:33.64%;width:65.45%" title="Olda Jetmar: od 9/2019"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--green)"><span>Bicí a perkuse</span></div>
-          <div class="tl-row" style="--c: var(--green)">
-            <span class="tl-lab"><b>Petr Varga</b><small>bicí, perkuse · od 1/2017</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:9.55%;width:89.55%" title="Petr Varga: od 1/2017"></i>
-            </div>
-          </div>
-          <div class="tl-lane" style="--c: var(--crimson)"><span>Klávesy a violoncello</span></div>
-          <div class="tl-row" style="--c: var(--crimson)">
-            <span class="tl-lab"><b>Eva Vogelová</b><small>klávesy, violoncello – střídavě · 1/2017 – 2019</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:9.55%;width:18.18%" title="Eva Vogelová: 1/2017 – 2019"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--crimson)">
-            <span class="tl-lab"><b>Bohunka Bázlerová</b><small>violoncello · 2022</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:57.27%;width:4.55%" title="Bohunka Bázlerová: 2022"></i>
-            </div>
-          </div>
-          <div class="tl-row" style="--c: var(--crimson)">
-            <span class="tl-lab"><b>Petr Varga</b><small>klávesy (vedle bicích) · od 2023</small></span>
-            <div class="tl-track">
-              <i class="tl-bar" style="left:63.64%;width:35.45%" title="Petr Varga: od 2023"></i>
-            </div>
-          </div>
+        <div class="tl-chart" id="tl-chart" data-src="data/clenove.csv">
+          <noscript><p class="tl-msg">Časová osa se zobrazí jen se zapnutým JavaScriptem.</p></noscript>
+          <p class="tl-msg">Načítám časovou osu…</p>
         </div>
       </div>
     </div>
@@ -299,5 +168,6 @@
   </div>
 </footer>
 
+<script src="assets/data.js" defer></script>
 </body>
 </html>
