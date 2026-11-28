@@ -161,3 +161,25 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Časová osa členů ---------- */
+.tl-title { margin-top: 3.5rem; }
+.tl-scroll { overflow-x: auto; margin-top: 1rem; padding-bottom: 0.5rem; background: #fff; border-top: 8px solid var(--wine); box-shadow: 4px 4px 0 rgba(74,10,37,.15); }
+.tl-chart { min-width: 800px; padding: 0.5rem 1rem 1rem 0; }
+.tl-axis, .tl-row { display: grid; grid-template-columns: 270px 1fr; align-items: center; }
+.tl-lab { position: sticky; left: 0; z-index: 2; background: #fff; padding: 0 0.75rem 0 1rem; display: flex; flex-direction: column; line-height: 1.15; }
+.tl-lab b { font-size: 1rem; }
+.tl-lab small { font-size: 0.78rem; color: var(--muted); }
+.tl-track {
+  position: relative; height: 34px;
+  background-image: linear-gradient(90deg, rgba(74,10,37,.14) 1px, transparent 1px);
+  background-size: calc(100% / 11) 100%;
+  border-right: 1px solid rgba(74,10,37,.14);
+}
+.tl-axis .tl-track { height: 1.8rem; background-image: none; border-right: 0; }
+.tl-year { position: absolute; top: 0; padding-left: 4px; font-family: var(--display); font-size: 0.8rem; color: var(--wine); }
+.tl-lane { margin: 0.9rem 0 0.1rem; padding-left: 1rem; position: sticky; left: 0; }
+.tl-lane span { font-family: var(--display); font-size: 1.05rem; color: var(--c); filter: brightness(.8); border-bottom: 3px solid var(--c); padding-bottom: 1px; }
+.tl-bar { position: absolute; top: 9px; height: 16px; border-radius: 8px; background: var(--c); }
+.tl-bar.guest { background: repeating-linear-gradient(135deg, var(--c) 0 5px, rgba(255,255,255,.75) 5px 9px); border: 2px solid var(--c); }
+.tl-gap { position: absolute; top: 16px; height: 0; border-top: 2px dashed rgba(74,10,37,.4); }
