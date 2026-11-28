@@ -8,7 +8,7 @@ Webová stránka folkrockové kapely Yeti z Ústí nad Labem. Běží na adrese 
 - **O nás**: krátké představení kapely a nové album.
 - **Koncerty**: nadcházející termíny a sbalená sekce „Odehrané koncerty“ s počtem.
 - **Členové**: aktuální sestava.
-- **Historie kapely**: příběh kapely a časová osa členů podle nástrojů.
+- **Historie kapely**: příběh kapely po letech a časová osa členů podle nástrojů.
 - **Patička**: kontaktní e-mail a copyright.
 
 Vzhled vychází z barev loga (`svg/logo_main.svg`). Záhlaví tvoří logo a kopce přes celou šířku
@@ -16,12 +16,12 @@ s navigací. Písma (Rye, Alegreya) jsou uložená přímo v repozitáři, strá
 
 ## Jak se data dostávají na web
 
-Koncerty a časová osa členů se nepíšou do HTML, ale čtou se z tabulky:
+Koncerty, časová osa členů i příběh kapely se nepíšou do HTML, ale čtou se z tabulky:
 
-1. Kapela upravuje **Google Tabulku** (listy `clenove` a `koncerty`).
+1. Kapela upravuje **Google Tabulku** (listy `clenove`, `koncerty` a `historie`).
 2. GitHub Action `Synchronizace dat z Google Tabulky` ji každou hodinu stáhne, zkontroluje
    (formáty dat, hodnoty, odkazy) a uloží do `data/*.csv`. Při chybě se nic nepřepíše.
-3. Stránka (`assets/data.js`) CSV načte v prohlížeči a vykreslí časovou osu a seznam koncertů.
+3. Stránka (`assets/data.js`) CSV načte v prohlížeči a vykreslí časovou osu, seznam koncertů a historii.
    Koncerty z minulosti se samy přesunou do sekce „Odehrané koncerty“.
 
 Podrobný popis sloupců a pravidel je v [`data/README.md`](data/README.md). Soubory `data/*.csv`

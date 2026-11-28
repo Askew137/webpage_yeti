@@ -1,4 +1,4 @@
-/* Načítá data/clenove.csv (časová osa) a data/koncerty.csv (koncerty) a vykresluje je do stránky. */
+/* Načítá data/clenove.csv (časová osa), data/koncerty.csv (koncerty) a data/historie.csv (příběh kapely) a vykresluje je do stránky. */
 (function () {
   'use strict';
 
@@ -205,7 +205,25 @@
     }
   }
 
+  function renderHistory(box, data) {
+    var colors = ['--yellow', '--orange', '--magenta', '--purple', '--teal', '--green', '--crimson'];
+    var items = data.filter(function (r) { return r.datum && r.popis; });
+    if (!items.length) return;
+    box.textContent = '';
+    items.forEach(function (r, i) {
+      var li = el('li');
+      li.style.setProperty('--c', 'var(' + colors[i % colors.length] + ')');
+      li.appendChild(el('time', null, r.datum));
+      li.appendChild(el('p', null, r.popis));
+      box.appendChild(li);
+    });
+  }
+
   /* ---------- Start ---------- */
+  var hist = document.getElementById('history');
+  if (hist) load(hist.getAttribute('data-src')).then(function (d) { renderHistory(hist, d); })
+    .catch(function () { hist.textContent = 'Historii se nepodařilo načíst.'; });
+
   var tl = document.getElementById('tl-chart');
   if (tl) load(tl.getAttribute('data-src')).then(function (d) { renderTimeline(tl, d); })
     .catch(function () { tl.textContent = 'Časovou osu se nepodařilo načíst.'; });

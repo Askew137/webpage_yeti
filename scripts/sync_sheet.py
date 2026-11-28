@@ -17,6 +17,7 @@ SHEETS = {
     # soubor: (gid listu, povinné sloupce)
     "clenove": (1497921185, ["nastroj", "jmeno", "detail", "od", "do", "typ"]),
     "koncerty": (0, ["datum", "cas", "nazev", "misto", "odkaz"]),
+    "historie": (1388384838, ["datum", "popis"]),
 }
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -111,6 +112,21 @@ def validate_koncerty(rows, head):
     return errs
 
 
+def validate_historie(rows, head):
+    errs = []
+    idx = {h: i for i, h in enumerate(head)}
+    for n, r in enumerate(rows[1:], start=2):
+        if not any(c.strip() for c in r):
+            continue
+        for k in ("datum", "popis"):
+            if not (r[idx[k]] if idx[k] < len(r) else "").strip():
+                errs.append(f"historie, řádek {n}: chybí '{k}'.")
+    return errs
+
+
+VALIDATORS = {"clenove": validate_clenove, "koncerty": validate_koncerty, "historie": validate_historie}
+
+
 def main():
     outputs, errors = {}, []
     for name, (gid, required) in SHEETS.items():
@@ -122,7 +138,7 @@ def main():
         rows = list(csv.reader(io.StringIO(text)))
         head, errs = check_header(name, rows, required)
         if not errs:
-            errs = validate_clenove(rows, head) if name == "clenove" else validate_koncerty(rows, head)
+            errs = VALIDATORS[name](rows, head)
         errors += errs
         outputs[name] = rows
 

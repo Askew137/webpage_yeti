@@ -1,9 +1,9 @@
 # Data pro web
 
-Zdrojem dat je **Google Tabulka** s listy `clenove` a `koncerty`:
+Zdrojem dat je **Google Tabulka** s listy `clenove`, `koncerty` a `historie`:
 https://docs.google.com/spreadsheets/d/1B7wmYzqCiAJKOaH0mhNs2V6JckTXilKKYkjoXBqTuy0/edit
 
-Soubory `data/clenove.csv` a `data/koncerty.csv` se z ní stahují **automaticky každou hodinu**
+Soubory `data/clenove.csv`, `data/koncerty.csv` a `data/historie.csv` se z ní stahují **automaticky každou hodinu**
 (GitHub Action `Synchronizace dat z Google Tabulky`). Ručně se **needitují**, přepsaly by se.
 Spustit stažení hned jde v záložce **Actions → Synchronizace dat → Run workflow**.
 Před uložením se data zkontrolují. Při chybě (např. špatné datum) se nic nepřepíše, web zůstane
@@ -37,3 +37,13 @@ Pauzy mezi dvěma obdobími stejné osoby ve stejné skupině se vykreslí čár
 Koncerty od dneška dál se ukazují v „Nadcházejících termínech“ (od nejbližšího). Starší se automaticky
 přesunou do sbalené šedé sekce „Odehrané koncerty“ (od nejnovějších, seskupené po letech, odkazy zůstávají).
 Staré řádky proto **nemaž**, jsou archivem. Když nezbude žádný nadcházející termín, web napíše „termíny právě chystáme“.
+
+## List `historie`: příběh kapely
+
+| sloupec | význam |
+|---|---|
+| `datum` | libovolný text, ukáže se jako nadpis události, např. `15. 3. 2016`, `2016–2017` nebo `Jaro 2026` |
+| `popis` | text události (prostý text, bez formátování) |
+
+Události se na webu zobrazují v pořadí řádků shora dolů (nejstarší nahoře), barvy se střídají samy.
+Pořadí tedy řiď řazením řádků v tabulce.
