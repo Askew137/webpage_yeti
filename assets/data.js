@@ -157,7 +157,7 @@
     var hasLink = /^https?:\/\//i.test(g.r.odkaz || '');
     function place(text) {                       // místo je proklik, pokud je vyplněný odkaz
       if (!hasLink) return document.createTextNode(text);
-      var a = el('a', null, text); a.href = g.r.odkaz; a.rel = 'noopener'; return a;
+      var a = el('a', null, text); a.href = g.r.odkaz; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
     }
     var title = el('span', 'gig-title');
     if (g.r.nazev) {
