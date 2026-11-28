@@ -194,7 +194,7 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 .tl-axis .tl-track { height: 1.8rem; background-image: none; border-right: 0; }
 .tl-year { position: absolute; top: 0; padding-left: 4px; font-family: var(--display); font-size: 0.8rem; color: var(--wine); }
 .tl-lane { margin: 0.9rem 0 0.1rem; padding-left: 1rem; position: sticky; left: 0; }
-.tl-lane span { font-family: var(--display); font-size: 1.05rem; color: var(--c); filter: brightness(.8); border-bottom: 3px dashed var(--c); padding-bottom: 2px; }
+.tl-lane span { font-family: var(--display); font-size: 1.05rem; color: var(--c); filter: brightness(.8); }
 .tl-bar { position: absolute; top: 9px; height: 16px; border-radius: 8px; background: var(--c); }
 .tl-bar.guest { background: repeating-linear-gradient(135deg, var(--c) 0 5px, rgba(255,255,255,.75) 5px 9px); border: 2px solid var(--c); }
 .tl-gap { position: absolute; top: 16px; height: 0; border-top: 2px dashed rgba(74,10,37,.4); }
