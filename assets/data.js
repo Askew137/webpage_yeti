@@ -230,4 +230,16 @@
 
   var gigs = document.getElementById('gigs');
   if (gigs) load(gigs.getAttribute('data-src')).then(function (d) { renderGigs(gigs, d); }).catch(function () {});
+
+  /* Záhlaví se po rolování zmenší (s malou hysterezí, aby neblikalo). */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      if (y > 80) header.classList.add('compact');
+      else if (y < 30) header.classList.remove('compact');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 })();
