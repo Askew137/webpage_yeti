@@ -197,3 +197,5 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 .past-list a { color: #7d6e74; }
 .past-list li.past-year { display: block; background: none; border: 0; padding: 0.8rem 0 0.1rem; font-family: var(--display); font-size: 1.1rem; color: #a3949a; }
 .past-list li.past-year:first-child { padding-top: 0; }
+.site-footer a.mail { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a.mail:hover, .site-footer a.mail:focus-visible { color: #fff; }
