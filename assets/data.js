@@ -154,7 +154,7 @@
     var gigs = [];
     data.forEach(function (r) {
       var m = (r.datum || '').match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/);
-      if (!m || !r.misto) return;
+      if (!m || !(r.nazev || r.misto)) return;
       var d = new Date(+m[3], +m[2] - 1, +m[1]);
       if (d < today) return;                       // minulé koncerty se nezobrazují
       gigs.push({ d: d, r: r });
@@ -167,11 +167,20 @@
       var t = el('time', null, g.d.getDate() + '. ' + (g.d.getMonth() + 1) + '. ' + g.d.getFullYear() + (g.r.cas ? ' · ' + g.r.cas : ''));
       t.setAttribute('datetime', g.d.getFullYear() + '-' + ('0' + (g.d.getMonth() + 1)).slice(-2) + '-' + ('0' + g.d.getDate()).slice(-2));
       li.appendChild(t);
+      var hasLink = /^https?:\/\//i.test(g.r.odkaz || '');
+      function place(text) {                       // místo je proklik, pokud je vyplněný odkaz
+        if (!hasLink) return document.createTextNode(text);
+        var a = el('a', null, text); a.href = g.r.odkaz; a.rel = 'noopener'; return a;
+      }
       var title = el('span', 'gig-title');
-      if (/^https?:\/\//i.test(g.r.odkaz || '')) {
-        var a = el('a', null, g.r.misto); a.href = g.r.odkaz; a.rel = 'noopener'; title.appendChild(a);
-      } else title.textContent = g.r.misto;
-      li.appendChild(title);
+      if (g.r.nazev) {
+        title.textContent = g.r.nazev;
+        li.appendChild(title);
+        if (g.r.misto) { var pl = el('span', 'gig-note'); pl.appendChild(place(g.r.misto)); li.appendChild(pl); }
+      } else {
+        title.appendChild(place(g.r.misto));
+        li.appendChild(title);
+      }
       if (g.r.poznamka) li.appendChild(el('span', 'gig-note', g.r.poznamka));
       list.appendChild(li);
     });

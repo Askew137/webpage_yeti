@@ -1,10 +1,17 @@
 # Data pro web
 
-Web si tyto tabulky načítá sám, stačí upravit CSV a nahrát ho do repa.
-Soubory lze otevřít v Excelu, Numbers nebo Google Tabulkách. Ukládej jako **CSV UTF-8**,
-oddělovač může být středník nebo čárka.
+Zdrojem dat je **Google Tabulka** s listy `clenove` a `koncerty`:
+https://docs.google.com/spreadsheets/d/1B7wmYzqCiAJKOaH0mhNs2V6JckTXilKKYkjoXBqTuy0/edit
 
-## clenove.csv: časová osa členů
+Soubory `data/clenove.csv` a `data/koncerty.csv` se z ní stahují **automaticky každou hodinu**
+(GitHub Action `Synchronizace dat z Google Tabulky`). Ručně se **needitují**, přepsaly by se.
+Spustit stažení hned jde v záložce **Actions → Synchronizace dat → Run workflow**.
+Před uložením se data zkontrolují. Při chybě (např. špatné datum) se nic nepřepíše, web zůstane
+v poslední dobré verzi a v Actions je vidět, kde je chyba.
+
+První řádek každého listu (hlavička) neměň.
+
+## List `clenove`: časová osa členů
 
 | sloupec | význam |
 |---|---|
@@ -17,15 +24,15 @@ oddělovač může být středník nebo čárka.
 
 Pauzy mezi dvěma obdobími stejné osoby ve stejné skupině se vykreslí čárkovaně.
 
-## koncerty.csv: nadcházející koncerty
+## List `koncerty`: nadcházející koncerty
 
 | sloupec | význam |
 |---|---|
 | `datum` | `1.5.2027` |
 | `cas` | volitelné, např. `19:30` |
-| `misto` | název místa |
-| `poznamka` | volitelné |
-| `odkaz` | volitelné, musí začínat `https://` |
+| `nazev` | název akce (nebo vyplň jen `misto`) |
+| `misto` | místo konání |
+| `odkaz` | volitelné, musí začínat `https://`. Z místa se pak stane proklik. |
 
 Zobrazují se jen koncerty od dneška dál, seřazené podle data.
 Staré řádky není nutné mazat. Když nezbude žádný termín, web napíše „termíny právě chystáme“.
