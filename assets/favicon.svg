@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 40 560 560" width="256" height="256" role="img" aria-label="YETI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="256" height="256" role="img" aria-label="YETI">
   <title>YETI</title>
   <defs>
-    <clipPath id="clip"><rect x="120" y="40" width="560" height="560"/></clipPath>
-
-    <radialGradient id="sun" cx="50%" cy="38%" r="70%">
-      <stop offset="0" stop-color="#e4e2de"/>
-      <stop offset="0.6" stop-color="#bdbab5"/>
-      <stop offset="1" stop-color="#8f8c88"/>
+    <clipPath id="clip"><circle cx="300" cy="300" r="300"/></clipPath>
+    <radialGradient id="sun" cx="50%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#ecebe8"/>
+      <stop offset="0.65" stop-color="#c4c1bc"/>
+      <stop offset="1" stop-color="#9a9792"/>
     </radialGradient>
-
-    <!-- Písmena YETI: protažený slab serif, spodky jsou schované za kopci -->
+    <!-- Písmena YETI: spodky jsou schované za kopci -->
     <g id="yeti">
       <!-- Y -->
       <path d="M186 222H232V236H186Z"/>
@@ -37,24 +35,22 @@
     </g>
   </defs>
 
+  <!-- kruhová ikona (Google ji ve výsledcích stejně ořezává do kruhu): vše se vejde dovnitř -->
   <g clip-path="url(#clip)">
-    <!-- čtvercová ikona karty: ořez, aby kotouč nepřesahoval pod kopce -->
+    <rect width="600" height="600" fill="url(#sun)"/>
 
-    <!-- slunce – šedavý oblouk -->
-    <circle cx="400" cy="410" r="352" fill="none" stroke="#b9b6b1" stroke-width="3" opacity="0.6"/>
-    <circle cx="400" cy="410" r="330" fill="url(#sun)"/>
-    <circle cx="400" cy="410" r="310" fill="none" stroke="#f1efeb" stroke-width="2.5" opacity="0.55"/>
+    <g transform="translate(300 150) scale(1.12) translate(-400.5 -222)">
+      <use href="#yeti" transform="translate(6 7)" fill="#4a0a25" stroke="#4a0a25" stroke-width="3" stroke-linejoin="round"/>
+      <use href="#yeti" fill="#b5154d" stroke="#b5154d" stroke-width="3" stroke-linejoin="round"/>
+    </g>
 
-    <!-- nápis YETI (sytá červená) -->
-    <use href="#yeti" transform="translate(6 7)" fill="#4a0a25" stroke="#4a0a25" stroke-width="3" stroke-linejoin="round"/>
-    <use href="#yeti" fill="#b5154d" stroke="#b5154d" stroke-width="3" stroke-linejoin="round"/>
-
-    <!-- kopce (rytmy) – přes spodky písmen -->
-    <path fill="#f2b705" d="M0 432C80 382 160 382 240 420S400 452 480 412S660 372 740 400S790 418 800 424V600H0Z"/>
-    <path fill="#ef6c1a" d="M0 472C100 430 200 430 280 466S430 496 520 456S700 426 800 462V600H0Z"/>
-    <path fill="#d6336c" d="M0 508C70 470 150 470 220 502S350 532 440 496S600 470 680 502S770 522 800 502V600H0Z"/>
-    <path fill="#7048a8" d="M0 542C120 510 220 520 300 546S460 572 560 542S720 516 800 542V600H0Z"/>
-    <path fill="#1aa6a6" d="M0 575C100 555 200 560 300 578S500 592 600 572S740 560 800 575V600H0Z"/>
-    <path fill="#5fae3c" d="M0 593C150 578 300 600 450 590S700 580 800 594V600H0Z"/>
+    <g transform="translate(-100 -25)">
+      <path fill="#f2b705" d="M0 432C80 382 160 382 240 420S400 452 480 412S660 372 740 400S790 418 800 424V600H0Z"/>
+      <path fill="#ef6c1a" d="M0 472C100 430 200 430 280 466S430 496 520 456S700 426 800 462V600H0Z"/>
+      <path fill="#d6336c" d="M0 508C70 470 150 470 220 502S350 532 440 496S600 470 680 502S770 522 800 502V600H0Z"/>
+      <path fill="#7048a8" d="M0 542C120 510 220 520 300 546S460 572 560 542S720 516 800 542V600H0Z"/>
+      <path fill="#1aa6a6" d="M0 575C100 555 200 560 300 578S500 592 600 572S740 560 800 575V600H0Z"/>
+      <path fill="#5fae3c" d="M0 593C150 578 300 600 450 590S700 580 800 594V600H0Z"/>
+    </g>
   </g>
 </svg>
