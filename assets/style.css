@@ -104,9 +104,9 @@ a { color: var(--crimson); }
   .main-nav { flex-direction: column; flex-wrap: nowrap; gap: 0; }
   .main-nav a { font-size: 0.85rem; line-height: 1.15; padding: 0.05rem 0; border-bottom-width: 2px; white-space: nowrap; align-self: flex-start; }
   .site-header.compact .main-nav a { font-size: 0.8rem; line-height: 1.2; }
-  .site-header.compact .nav-wrap { height: calc(var(--h) * 0.8); }
-  /* po rolování je vedle zmenšeného loga místo na dva sloupce */
-  .site-header.compact .main-nav { flex-direction: row; flex-wrap: wrap; gap: 0.15rem 1.1rem; }
+  .site-header.compact .nav-wrap { height: calc(var(--h) * 0.7); }
+  /* po rolování je vedle zmenšeného loga místo na dva sloupce (O nás, Koncerty, Nahrávky | Členové, Historie) */
+  .site-header.compact .main-nav { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); justify-content: start; gap: 0.15rem 1rem; }
 }
 
 /* ---------- Obsah ---------- */
