@@ -200,10 +200,10 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 /* ---------- Časová osa členů ---------- */
 .tl-title { margin-top: 3.5rem; }
 .tl-scroll { margin-top: 1rem; padding-bottom: 0.5rem; background: #fff; border-top: 8px solid var(--wine); box-shadow: 4px 4px 0 rgba(74,10,37,.15); }
-.tl-chart { padding: 0.5rem 1rem 1rem 0; }
+.tl-chart { padding: 0 1rem 1rem 0; }
 .tl-axis, .tl-row { display: grid; grid-template-columns: clamp(170px, 26%, 270px) 1fr; align-items: center; }
 /* Osa s roky zůstává při rolování pod záhlavím, dokud tabulka neskončí */
-.tl-axis { position: sticky; top: var(--h-compact); z-index: 3; background: #fff; border-bottom: 1px solid rgba(74,10,37,.14); }
+.tl-axis { position: sticky; top: var(--h-compact); z-index: 3; background: #fff; padding: 0.7rem 0 0.45rem; border-bottom: 1px solid rgba(74,10,37,.14); }
 .tl-lab { position: sticky; left: 0; z-index: 2; background: #fff; padding: 0 0.75rem 0 1rem; display: flex; flex-direction: column; line-height: 1.15; }
 .tl-lab b { font-size: 1rem; }
 .tl-lab small { font-size: 0.78rem; color: var(--muted); }
@@ -225,7 +225,7 @@ h3 { font-family: var(--text); font-weight: 700; font-size: 1.35rem; color: var(
 /* Úzké displeje: osa se nerolluje do stran, jméno je nad pruhem a pruh má celou šířku */
 @media (max-width: 760px) {
   .tl-scroll { overflow-x: visible; }
-  .tl-chart { min-width: 0; padding: 0.5rem 0.9rem 1rem; }
+  .tl-chart { min-width: 0; padding: 0 0.9rem 1rem; }
   .tl-axis, .tl-row { grid-template-columns: 1fr; align-items: stretch; }
   .tl-axis > .tl-lab { display: none; }
   .tl-lab { position: static; padding: 0; margin-top: 0.55rem; background: none; }
